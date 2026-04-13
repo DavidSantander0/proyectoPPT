@@ -1,0 +1,113 @@
+/* Variables para colores del diseño */
+:root {
+    --fondo-oscuro: #2c0052;
+    --morado-claro: #4a008c;
+    --borde-blanco: #ffffff;
+}
+
+body {
+    margin: 0;
+    font-family: 'Arial Black', sans-serif;
+    background-color: var(--fondo-oscuro); /* */
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.screen {
+    width: 100%;
+    max-width: 450px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.hidden { display: none !important; }
+
+/* Botones principales del menú */
+.btn-main {
+    background-color: var(--morado-claro);
+    border: 4px solid #7b1fa2;
+    border-radius: 20px;
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    color: white;
+    width: 100%;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #31005d;
+    transition: transform 0.1s;
+}
+
+.btn-main:active {
+    transform: translateY(5px);
+    box-shadow: none;
+}
+
+/* Arena de Batalla */
+.contenedor-img {
+    width: 130px;
+    height: 130px;
+    background: #3e007a;
+    border: 5px solid var(--borde-blanco); /* */
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.img-juego {
+    width: 80%;
+    height: auto;
+}
+
+/* Botones de control (Piedra, Papel, Tijera) */
+.controles-jugador {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.controles-jugador button {
+    background: white;
+    border: none;
+    border-radius: 50%;
+    width: 70px;
+    height: 70px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #ccc;
+}
+
+/* Capa de resultado que cubre la pantalla */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+.resultado-caja {
+    background: #4a008c;
+    padding: 40px;
+    border: 5px solid white;
+    border-radius: 30px;
+    text-align: center;
+}
+
+#veredicto {
+    font-size: 3rem;
+    margin: 20px 0;
+    color: #ffeb3b; /* Amarillo para resaltar el mensaje */
+}

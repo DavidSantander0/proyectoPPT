@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Piedra Papel o Tijera - Proyecto</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <section id="pantalla-inicio" class="screen">
+        <button class="btn-top">NIVELES</button> 
+        
+        <div class="logo">
+            <h1>PIEDRA,<br>PAPEL<br>TIJERA</h1> 
+        </div>
+
+        <div class="menu-principal">
+            <button class="btn-main" onclick="irAJugar()">JUGAR</button> 
+            <button class="btn-main">MULTIJUGADOR / PUNTAJE</button> 
+            <button class="btn-main">CONFIGURACIÓN</button> 
+        </div>
+    </section>
+
+    <section id="pantalla-juego" class="screen hidden">
+        <div class="marcador">
+            <div class="perfil">
+                <span class="nombre">TU</span> 
+                <span class="puntos" id="score-tu">0</span>
+            </div>
+            <div class="vs-mini">VS</div> 
+            <div class="perfil">
+                <span class="nombre">CPU</span> 
+                <span class="puntos" id="score-cpu">0</span>
+            </div>
+        </div>
+
+        <div class="estado-juego">
+            <h2 id="mensaje-estado">¡Comienza la ronda!</h2> 
+        </div>
+
+        <div class="arena">
+    <div class="box-eleccion">
+        <p>TU ELECCIÓN</p>
+        <div class="contenedor-img">
+            <img id="img-usuario" src="img/piedra.png" alt="Tu elección" class="img-juego hidden">
+            <div id="placeholder-usuario" class="placeholder">?</div>
+        </div>
+    </div>
+    
+    <div class="vs-grande">VS</div>
+
+    <div class="box-eleccion">
+        <p id="cpu-texto">CPU ELIGE....</p>
+        <div class="contenedor-img">
+            <img id="img-cpu" src="img/piedra.png" alt="Elección CPU" class="img-juego hidden">
+            <div id="placeholder-cpu" class="placeholder">?</div>
+        </div>
+    </div>
+</div>
+
+<div class="controles-jugador">
+    <button onclick="seleccionar('piedra')">
+        <img src="img/piedra.png" width="30"> 
+    </button>
+    <button onclick="seleccionar('papel')">
+        <img src="img/papel.png" width="30"> 
+    </button>
+    <button onclick="seleccionar('tijera')">
+        <img src="img/tijera.png" width="30"> 
+    </button>
+</div>
+
+    </section>
+    
+<div id="overlay-resultado" class="overlay hidden">
+    <div class="resultado-caja">
+        <h2 id="texto-resultado">¡RESULTADO!</h2>
+        <h1 id="veredicto">¿?</h1>
+        <div class="botones-resultado">
+            <button class="btn-main" onclick="reiniciarRonda()">JUGAR DE NUEVO</button>
+            <button class="btn-main" onclick="volverMenu()">MENÚ</button>
+        </div>
+    </div>
+</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
